@@ -1,5 +1,5 @@
 {
-    "schemaVersion": "2.0.0",
+    "schemaVersion": "1.8.0",
     "resources": {
         "dbus": {
             "requiredMethods": [
@@ -15,21 +15,18 @@
     },
     "acapPackageConf": {
         "setup": {
-            "friendlyName": "object_detection_yolov5_cpu",
+            "friendlyName": "YOLOv5 - Open Source Edition",
+            "appId": "415829",
             "appName": "object_detection_yolov5",
-            "vendor": "Axis Communications",
-            "vendorId": "1234567890",
+            "vendor": "FixedIT Consulting AB",
+            "embeddedSdkVersion": "3.0",
             "runOptions": "/usr/local/packages/object_detection_yolov5/model/model.tflite /usr/local/packages/object_detection_yolov5/label/labels.txt  -c cpu-tflite",
             "vendorUrl": "https://www.axis.com",
             "runMode": "never",
-            "version": "1.0.0",
-            "compatibleOsVersions": [
-                {
-                    "max": "13"
-                }
-            ]
+            "version": "2026.6.16"
         },
         "configuration": {
+            "settingPage": "index.html",
             "paramConfig": [
                 {
                     "name": "ConfThresholdPercent",
