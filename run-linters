@@ -1,0 +1,76 @@
+#!/bin/bash
+
+SCRIPT=${0##*/}
+
+# Must be run from top directory of repository
+[ -d .git ] || {
+  printf '%s\n%s\n' \
+    "Error: Script needs to be called from top directory of repository" \
+    "  ./run-linters --super-linter"
+  exit 1
+}
+
+usage() {
+  echo "
+--------------------------------------------------------------------------------
+Run repository linters
+--------------------------------------------------------------------------------
+
+Usage:
+    $SCRIPT [--super-linter] [--help]
+
+Options:
+    -sl, --super-linter         Run super-linter
+    -h, --help                  Show this help
+"
+}
+
+run_sl=no
+exitcode_super_linter=0
+[ $# -gt 0 ] || {
+  usage
+  exit 0
+}
+while [ $# -gt 0 ]; do
+  case $1 in
+    -sl | --super-linter) run_sl=yes ;;
+    h | -h | help | --help) usage && exit 0 ;;
+    *) usage && exit 1 ;;
+  esac
+  shift
+done
+
+[ "$run_sl" = yes ] || {
+  usage
+  exit 1
+}
+
+SUPER_LINTER_VERSION="slim-v8"
+
+printf '%s\n' "### RUN SUPER-LINTER"
+
+if [ "$(uname -m)" = "arm64" ] || [ "$(uname -m)" = "aarch64" ]; then
+  printf '%s\n' "Note: Using x86_64 emulation for Super Linter ${SUPER_LINTER_VERSION} on ARM64"
+  docker run --rm \
+    --platform=linux/amd64 \
+    -e RUN_LOCAL=true \
+    --env-file .github/super-linter.env \
+    -v "$(pwd)":/tmp/lint \
+    -w /tmp/lint "ghcr.io/super-linter/super-linter:${SUPER_LINTER_VERSION}"
+else
+  docker run --rm \
+    -e RUN_LOCAL=true \
+    --env-file .github/super-linter.env \
+    -v "$(pwd)":/tmp/lint \
+    -w /tmp/lint "ghcr.io/super-linter/super-linter:${SUPER_LINTER_VERSION}"
+fi
+exitcode_super_linter=$?
+
+printf '\n\n%s\n\n' "### LINT RESULT"
+if [ "$exitcode_super_linter" -eq 0 ]; then
+  printf '%s\n' "PASS: super-linter passed."
+  exit 0
+else
+  printf '%s\n' "ERROR: super-linter has one or more errors, see above."
+  exit 1
+fi

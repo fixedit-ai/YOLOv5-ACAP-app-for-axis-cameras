@@ -1,0 +1,25 @@
+---
+# Most of the settings are inherited by LLVM default
+BasedOnStyle:  LLVM
+# Cpp covers both C and C++.
+Language:        Cpp
+AlignConsecutiveAssignments: Consecutive
+AlignConsecutiveBitFields: Consecutive
+AlignConsecutiveMacros: Consecutive
+AlignEscapedNewlines: Left
+AllowAllArgumentsOnNextLine: false
+AllowAllParametersOfDeclarationOnNextLine: false
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortLoopsOnASingleLine: true
+AlwaysBreakBeforeMultilineStrings: true
+BinPackArguments: false
+BinPackParameters: false
+ColumnLimit:     100
+IndentCaseLabels: true
+IndentWidth:     4
+PointerAlignment: Left
+KeepEmptyLinesAtTheStartOfBlocks: false
+SpacesBeforeTrailingComments: 2
+Standard:        Auto
+...
