@@ -22,6 +22,10 @@ The official Axis example does not visualize the class labels, it simply draws t
 
 We build the application with the lowest supported SDK version and manifest schema. This ensures that the application is compatible with more cameras without needing to update to the latest AXIS OS. The version we use to build the application will change whenever Axis introduces dependencies on newer features in their upstream version.
 
+### Signed binary releases
+
+You can download a prebuilt signed version of the application from the [releases page](https://github.com/fixedit-ai/YOLOv5-ACAP-app-for-axis-cameras/releases). This version is built with the official deep learning model (COCO dataset) and is good for testing. Currently, we are only making releases for the ARTPEC-9 DLPU.
+
 ## License
 
 The original code is licensed by Axis Communications AB.
