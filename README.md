@@ -18,6 +18,10 @@ The official Axis example does not visualize the class labels, it simply draws t
 
 ![14-segment font used for class labels](./.images/chars.png)
 
+### Better compatibility
+
+We build the application with the lowest supported SDK version and manifest schema. This ensures that the application is compatible with more cameras without needing to update to the latest AXIS OS. The version we use to build the application will change whenever Axis introduces dependencies on newer features in their upstream version.
+
 ## License
 
 The original code is licensed by Axis Communications AB.

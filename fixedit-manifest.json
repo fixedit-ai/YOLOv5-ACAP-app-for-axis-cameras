@@ -1,0 +1,9 @@
+{
+  "build": {
+    "arch": "aarch64",
+    "manifest_name": "manifest.json.artpec9",
+    "build_arg": [
+      "CHIP=artpec9"
+    ]
+  }
+}
