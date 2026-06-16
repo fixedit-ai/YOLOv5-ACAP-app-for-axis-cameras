@@ -1,0 +1,8 @@
+This application extends the Axis official object detection with YOLOv5 example
+(https://github.com/AxisCommunications/acap-native-sdk-examples/tree/main/object-detection-yolov5).
+
+Both the original code from Axis Communications AB and extensions by FixedIT
+Consulting AB are licensed under the Apache License, Version 2.0. The same
+license applies to the combined work.
+
+See app/LICENSE for full license text and third-party notices.
