@@ -1,5 +1,6 @@
 PROG1	= $(shell jq -r '.acapPackageConf.setup.appName' manifest.json)
 OBJS1	= $(PROG1).c argparse.c channel_util.c img_util.c labelparse.c model.c model_preprocessing.c panic.c
+OBJS1	+= segment_font.c
 PROGS	= $(PROG1)
 DEBUG_DIR = debug
 

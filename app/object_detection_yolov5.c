@@ -37,6 +37,7 @@
 #include "model.h"
 #include "model_params.h"  //Generated at build time
 #include "panic.h"
+#include "segment_font.h"
 #include "vdo-error.h"
 #include "vdo-frame.h"
 #include "vdo-types.h"
@@ -572,6 +573,7 @@ int main(int argc, char** argv) {
             // No need to compensate for rotation since bbox will handle this
             bbox_coordinates_frame_normalized(bbox);
             bbox_rectangle(bbox, x1, y1, x2, y2);
+            segment_font_draw_text_in_rectangle(bbox, labels[label_idx], x1, y1, x2, y2);
         }
 
         if (!bbox_commit(bbox, 0u)) {

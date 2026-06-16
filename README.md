@@ -4,13 +4,19 @@ This is a fork of the [Axis official example for object detection with YOLOv5](h
 
 The general idea with this fork is to make the application a bit more practical. We try to keep the changes as small and local as possible to make sure that it's easy to fetch new updates from the Axis repository.
 
+![Screenshot of the YOLOv5 app running on an Axis camera edge](./.images/screenshot-yolov5-in-axis-camera-edge.png)
+
 ## Disclaimer
 
 This application is mostly as-is from the Axis repository. These examples are not created to be robust production applications. They do not contain unit tests, memory leak sanitization, or other safety features that we are always adding to our production applications. We are performing sporadic memory leak sanitization and are upstreaming fixes to the Axis repository when we find issues. This is a free application for you to use, use it at your own risk.
 
 ## Changes
 
-TODO
+### Visualize class labels
+
+The official Axis example does not visualize the class labels, it simply draws the bounding boxes in the same color for all classes. This makes debugging difficult. The reason they do not draw the class label is that the `bbox` API in the SDK does not support drawing text. In this project, we have added functionality to visualize the class labels using a simple 14-segment font.
+
+![14-segment font used for class labels](./.images/chars.png)
 
 ## License
 
