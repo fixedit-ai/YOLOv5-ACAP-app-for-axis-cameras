@@ -10,6 +10,14 @@ The general idea with this fork is to make the application a bit more practical.
 
 This application is mostly as-is from the Axis repository. These examples are not created to be robust production applications. They do not contain unit tests, memory leak sanitization, or other safety features that we are always adding to our production applications. We are performing sporadic memory leak sanitization and are upstreaming fixes to the Axis repository when we find issues. This is a free application for you to use, use it at your own risk.
 
+## Compatibility
+
+This app is compatible with AXIS OS 12.11 and newer (including OS 13). Check the `.eap` file name to select the right package for your ARTPEC-8 or ARTPEC-9 camera. Other System on Chips (SoCs) are not supported.
+
+## Download prebuild package
+
+You can download the `.eap` application file (signed) from [the releases page](https://github.com/fixedit-ai/YOLOv5-ACAP-app-for-axis-cameras/releases).
+
 ## Changes
 
 ### Visualize class labels
@@ -20,7 +28,7 @@ The official Axis example does not visualize the class labels, it simply draws t
 
 ### Better compatibility
 
-We build the application with the lowest supported SDK version and manifest schema. This ensures that the application is compatible with more cameras without needing to update to the latest AXIS OS. The version we use to build the application will change whenever Axis introduces dependencies on newer features in their upstream version.
+We build the application with the SDK version and manifest schema that give the largest compatibility range. This ensures that the application is compatible with more cameras without needing to update to the latest AXIS OS. The version we use to build the application will change whenever Axis introduces dependencies on newer features in their upstream version.
 
 ### Signed binary releases
 
