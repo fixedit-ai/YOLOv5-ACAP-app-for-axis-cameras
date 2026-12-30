@@ -24,7 +24,11 @@ We build the application with the lowest supported SDK version and manifest sche
 
 ### Signed binary releases
 
-You can download a prebuilt signed version of the application from the [releases page](https://github.com/fixedit-ai/YOLOv5-ACAP-app-for-axis-cameras/releases). This version is built with the official deep learning model (COCO dataset) and is good for testing. Currently, we are only making releases for the ARTPEC-9 DLPU.
+You can download a prebuilt signed version of the application from the [releases page](https://github.com/fixedit-ai/YOLOv5-ACAP-app-for-axis-cameras/releases). This version is built with the official deep learning model (COCO dataset) and is good for testing.
+
+### Respawn mode
+
+We have changed the `runmode` to `respawn` meaning that the app will always restart after a camera reboot and if the app crashes.
 
 ## Rebase strategy
 

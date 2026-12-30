@@ -22,7 +22,7 @@
             "embeddedSdkVersion": "3.0",
             "runOptions": "model/model.tflite label/labels.txt -c cpu-tflite",
             "vendorUrl": "https://www.axis.com",
-            "runMode": "never",
+            "runMode": "respawn",
             "version": "2026.6.16"
         },
         "configuration": {
