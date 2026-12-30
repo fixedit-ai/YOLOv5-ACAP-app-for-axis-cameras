@@ -26,6 +26,32 @@ We build the application with the lowest supported SDK version and manifest sche
 
 You can download a prebuilt signed version of the application from the [releases page](https://github.com/fixedit-ai/YOLOv5-ACAP-app-for-axis-cameras/releases). This version is built with the official deep learning model (COCO dataset) and is good for testing. Currently, we are only making releases for the ARTPEC-9 DLPU.
 
+## Rebase strategy
+
+We try to rebase regularly onto the latest Axis YOLOv5 example so we pick up their bug fixes and other useful updates, but we also try to keep better compatibility, and only depend on new features if they add a lot of value. Because of that, we may be selective when syncing upstream changes.
+
+The Axis example lives in a subdirectory of the [acap-native-sdk-examples](https://github.com/AxisCommunications/acap-native-sdk-examples) monorepo. This repository is kept up-to-date using a rebase strategy like the following:
+
+```bash
+# Add the Axis repository once
+git remote add axis https://github.com/AxisCommunications/acap-native-sdk-examples.git
+
+# Fetch the latest Axis examples
+git fetch axis main
+
+# Extract the object-detection-yolov5 history into the local branch axis-yolov5
+git worktree add --detach /tmp/yolov5-axis-split axis/main
+git -C /tmp/yolov5-axis-split subtree split --prefix=object-detection-yolov5 HEAD -B axis-yolov5
+git worktree remove /tmp/yolov5-axis-split
+
+# First sync only: this fork started as a file copy, so connect the import
+# commit to the Axis snapshot it was copied from
+git replace --graft 7e4dd23 c1ba9d8 fb799d6
+
+# Merge Axis updates and resolve conflicts, keeping compatibility and local changes
+git merge axis-yolov5
+```
+
 ## License
 
 The original code is licensed by Axis Communications AB.
