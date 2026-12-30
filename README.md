@@ -12,7 +12,7 @@ This application is mostly as-is from the Axis repository. These examples are no
 
 ## Compatibility
 
-This app is compatible with AXIS OS 12.11 and newer (including OS 13). Check the `.eap` file name to select the right package for your ARTPEC-8 or ARTPEC-9 camera. Other System on Chips (SoCs) are not supported.
+This app is compatible with AXIS OS 12.11 and newer (including OS 13). Check the `.eap` filename to select the right package for your ARTPEC-8 or ARTPEC-9 camera. Other system on chips (SoCs) are not supported.
 
 ## Download prebuild package
 
