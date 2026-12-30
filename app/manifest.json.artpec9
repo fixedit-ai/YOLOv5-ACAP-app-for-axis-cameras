@@ -1,5 +1,5 @@
 {
-    "schemaVersion": "1.8.0",
+    "schemaVersion": "2.2.0",
     "resources": {
         "dbus": {
             "requiredMethods": [
@@ -11,6 +11,10 @@
             "user": {
                 "groups": ["video"]
             }
+        },
+        "deepLearningProcessor": {
+            "enabled": true,
+            "required": true
         }
     },
     "acapPackageConf": {
@@ -19,11 +23,17 @@
             "appId": "415829",
             "appName": "object_detection_yolov5",
             "vendor": "FixedIT Consulting AB",
-            "embeddedSdkVersion": "3.0",
-            "runOptions": "/usr/local/packages/object_detection_yolov5/model/model.tflite /usr/local/packages/object_detection_yolov5/label/labels.txt  -c a9-dlpu-tflite",
+            "vendorId": "29aa6fd100",
+            "runOptions": "model/model.tflite label/labels.txt -c a9-dlpu-tflite",
             "vendorUrl": "https://www.axis.com",
-            "runMode": "never",
-            "version": "2026.6.16"
+            "runMode": "respawn",
+            "version": "2026.12.30",
+            "compatibleOsVersions": [
+                {
+                    "min": "12.11.0",
+                    "max": "13"
+                }
+            ]
         },
         "configuration": {
             "settingPage": "index.html",
